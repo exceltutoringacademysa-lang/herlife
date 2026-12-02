@@ -111,7 +111,7 @@ export default function App() {
   useEffect(()=>installHerLifePalette(),[]);
   useEffect(() => {
     if (!supabase) { setLoading(false); return; }
-    supabase.auth.getSession().then(({data}) => { setSession(data.session); setLoading(false); });
+    supabase.auth.getSession().then(({data}) => { setSession(data.session); }).catch(()=>{}).finally(()=>setLoading(false));
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, next) => {
       setSession(next);
       if (event === 'PASSWORD_RECOVERY') setRecoveringPassword(true);
@@ -122,11 +122,11 @@ export default function App() {
   useEffect(() => {
     if (!supabase || !session) { setAccessStatus('checking'); return; }
     let alive = true;
-    setAccessStatus('checking');
+    setAccessStatus(localStorage.getItem('herlife-offline-owner')===session.user.id?'approved':'checking');
     supabase.from('app_members').select('user_id').eq('user_id', session.user.id).maybeSingle()
       .then(async ({ data, error: accessError }) => {
         if (!alive) return;
-        if (accessError) { setAccessStatus('error'); return; }
+        if (accessError) { setAccessStatus(localStorage.getItem('herlife-offline-owner')===session.user.id?'approved':'error'); return; }
         if (data) { localStorage.setItem('herlife-offline-owner',session.user.id); setAccessStatus('approved'); return; }
         // HerLife is not a public app. Never show an approval queue to an
         // unlinked account; end its session without exposing private records.
@@ -285,7 +285,7 @@ export default function App() {
   })}</div> : <p className="empty">{empty}</p>;
   useEffect(()=>{if(!letterOpen)return;const visit='herlife-letter-entry-v2';if(sessionStorage.getItem(visit)!=='open'){localStorage.setItem('herlife-letter-count-v2',String(Number(localStorage.getItem('herlife-letter-count-v2')||0)+1));sessionStorage.setItem(visit,'open');}},[letterOpen]);
   if(letterOpen)return <main className="auth-page" style={{display:'grid',gridTemplateColumns:'1fr',minHeight:'100dvh',position:'relative',height:'auto',overflow:'visible'}}><section className="auth-intro" style={{minHeight:'100dvh',display:'grid',placeItems:'center',padding:'24px',position:'relative',height:'auto',overflow:'visible'}}><StudioScene/><article style={{position:'relative',zIndex:2,maxWidth:620,width:'100%',padding:'clamp(20px,5vw,48px)',borderRadius:24,background:'rgba(25,15,40,.88)',color:'#fff',lineHeight:1.75,boxShadow:'0 20px 80px #0005'}}><p className="eyebrow">A LETTER FOR YOU</p><h1 style={{fontFamily:'Georgia,serif',fontSize:'clamp(28px,6vw,44px)',color:'inherit'}}>Dear {BRAND.ownerFirstName},</h1><p>If you are reading this, I just wanted to remind you that I still love you, I still care about you, and I miss you deeply.</p><p>It's been a while, and I sincerely hope that you are doing well wherever you are.</p><p>I miss the moments we shared, our conversations, our laughter, the little things we did together, and even the ordinary moments that became special simply because you were there.</p><p>Sometimes, I find myself remembering those moments and wishing I could experience them once more. Time may have passed, but the memories still hold a special place in my heart.</p><p>I wanted to create something that would preserve those beautiful moments. Something you could return to whenever you felt like remembering us.</p><p>In case you ever miss me, I hope you can come here, read this message, revisit our memories and remember how much you mean to me.</p><p>Wherever life takes you, I sincerely hope that you are happy, at peace and surrounded by love.</p><p>Please take care of yourself.</p><p style={{fontFamily:'Georgia,serif',fontStyle:'italic'}}>With love, always.</p><button className="primary full" onClick={()=>{sessionStorage.setItem('herlife-letter-entry-v2','dismissed');setLetterOpen(false);}}>Continue to HerLife</button></article></section></main>;
-  if (offline && localStorage.getItem('herlife-offline-owner') && (!session || session.user.id===localStorage.getItem('herlife-offline-owner'))) return <main className="content"><div className="welcome"><StudioScene/><p className="eyebrow">OFFLINE MODE</p><h1>HerLife</h1><p>Your saved videos are available on this device. Reconnect for cloud features.</p></div><OfflineVideos userId={localStorage.getItem('herlife-offline-owner')!}/><button className="secondary" onClick={()=>{localStorage.removeItem('herlife-offline-owner');window.location.reload();}}>Lock offline access</button></main>;
+  if (!loading && offline && !session && localStorage.getItem('herlife-offline-owner')) return <main className="content"><div className="welcome"><StudioScene/><p className="eyebrow">OFFLINE MODE</p><h1>HerLife</h1><p>Your saved videos are available on this device. Reconnect for cloud features.</p></div><OfflineVideos userId={localStorage.getItem('herlife-offline-owner')!}/><button className="secondary" onClick={()=>{localStorage.removeItem('herlife-offline-owner');window.location.reload();}}>Lock offline access</button></main>;
   if (loading) return <div className="center-state">Opening {BRAND.appName}…</div>;
   if (!isConfigured) return <div className="center-state"><div className="setup-panel"><div className="brand-mark">H</div><h1>HerLife</h1><p>The private application is not yet connected to its database. Configure Supabase in <code>.env.local</code> and apply the SQL migration before signing in.</p><p className="muted small">{BRAND.developerCredit}</p></div></div>;
   if (recoveringPassword && session) return <main className="auth-page">
