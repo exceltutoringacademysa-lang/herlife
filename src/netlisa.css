@@ -31,3 +31,21 @@ body:has(>.netlisa){overflow:hidden}
 @media(max-width:1000px){.netlisa .netlisa-rail{grid-auto-columns:calc((100% - 18px)/4)}}
 @media(max-width:600px){.netlisa .netlisa-rail{grid-auto-columns:calc((100% - 6px)/2)}.netlisa .netlisa-hero{aspect-ratio:1.25}.netlisa .netlisa-nav{gap:6px;min-height:58px}.netlisa .netlisa-nav a,.netlisa .netlisa-nav button{font-size:11px!important}.netlisa .netlisa-nav span{font-size:10px}.netlisa-hero-copy button{padding:9px 20px!important}}
 @media(prefers-reduced-motion:reduce){.netlisa .netlisa-rail article{transition:none}}
+
+.netlisa .netlisa-toolbar{display:flex;gap:18px;align-items:center;margin:0 0 12px}
+.netlisa .netlisa-toolbar button{background:transparent!important;border:0!important;padding:6px 0!important;color:#aaa!important;font-weight:500}
+.netlisa .netlisa-toolbar button[aria-pressed=true]{color:#fff!important;border-bottom:2px solid #e50914!important}
+.netlisa .netlisa-toolbar button:last-child{margin-left:auto;font-size:20px!important}
+.netlisa .netlisa-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.netlisa .netlisa-shelf{margin:0 0 20px}
+.netlisa .netlisa-shelf-title{margin:0 0 6px!important;font-weight:600}
+.netlisa .netlisa-catalog article>div{padding:0!important}
+.netlisa .netlisa-catalog article>div>strong{position:absolute;top:0;left:0;right:0;aspect-ratio:16/9;display:flex!important;align-items:flex-end;padding:10px!important;background:linear-gradient(transparent 45%,#000b);pointer-events:none;white-space:normal;font-size:clamp(12px,1.35vw,21px)!important;text-shadow:0 2px 4px #000}
+.netlisa .netlisa-card-play{opacity:0;position:relative;z-index:2;background:#0009;border-radius:50%;padding:8px 12px}
+.netlisa article:hover .netlisa-card-play,.netlisa article:focus-within .netlisa-card-play{opacity:1}
+.netlisa .netlisa-catalog article>div>button{background:transparent!important;border:0!important;color:#aaa!important;padding:4px 2px!important;font-size:11px!important;margin:0!important}
+.netlisa .netlisa-catalog article>div>button:disabled{color:#888!important}
+.netlisa .netlisa-nav h1{font-stretch:condensed;letter-spacing:-.06em}
+.netlisa .netlisa-hero{margin-bottom:0}
+@media(min-width:1001px){.netlisa .netlisa-rail{grid-auto-columns:calc((100% - 18px)/4)}}
+@media(max-width:600px){.netlisa .netlisa-hero{aspect-ratio:1.55}.netlisa .netlisa-rail{grid-auto-columns:calc((100% - 12px)/2.65)}.netlisa .netlisa-shelf{margin-bottom:12px}.netlisa .netlisa-hero-copy{bottom:12%}}
