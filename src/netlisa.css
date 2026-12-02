@@ -133,3 +133,9 @@ body>.netlisa.special-page{padding-bottom:calc(28px + env(safe-area-inset-bottom
 .netlisa .netlisa-footer small{flex-basis:100%;line-height:1.5}
 .netlisa .nl-player-controls button,.netlisa .nl-player-controls select,.netlisa .nl-player-top button{border:0!important;box-shadow:none!important;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 @media(max-width:600px){.netlisa .netlisa-nav{padding:8px 10px!important;gap:6px;min-height:48px;border-radius:25px!important}.netlisa .netlisa-nav h1{margin:0;flex-basis:90px}.netlisa .netlisa-nav a,.netlisa .netlisa-nav button{padding:5px 2px!important;font-size:11px!important}.netlisa .netlisa-nav span{font-size:10px!important}.netlisa .netlisa-hero{margin-top:calc(-66px - env(safe-area-inset-top))!important}.netlisa .netlisa-toolbar button{padding:9px 12px!important}.netlisa .netlisa-footer{padding:16px!important}}
+
+/* Edge-to-edge cinema, preserve original source resolution. */
+.netlisa .nl-player .nl-player-video{object-fit:cover!important;}
+.netlisa .nl-player:fullscreen{width:100vw!important;height:100vh!important;background:#000;}
+.netlisa .nl-player.nl-fill .nl-player-video{object-fit:contain!important;}
+@media(orientation:portrait) and (max-width:900px){.netlisa .nl-player.nl-rotated:fullscreen{inset:0!important;top:0!important;left:0!important;width:100vw!important;height:100vh!important;transform:none!important}.netlisa .nl-player.nl-rotated:fullscreen .nl-player-video{width:100vh!important;height:100vw!important;top:50%!important;left:50%!important;transform:translate(-50%,-50%) rotate(90deg);}}
