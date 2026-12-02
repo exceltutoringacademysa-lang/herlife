@@ -68,3 +68,24 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .primary{background:linear-gradient(150deg,#8552c2,#63318e);border-color:#7040a4;box-shadow:0 3px 0 #49216c,0 7px 15px #63318e25}
 .primary:active{transform:translateY(2px);box-shadow:0 1px 0 #49216c}
 @media(max-width:760px){.welcome{min-height:205px;padding:25px 20px}.welcome h1{max-width:70%}.welcome>p{max-width:65%}.welcome:after{right:-25px;width:160px}.auth-intro:after{opacity:.3}}
+
+/* Editorial art direction: a consistent type system across every workspace. */
+:root{--studio-display:"Georgia","Times New Roman",serif;--studio-text:"Inter","Segoe UI",Arial,sans-serif}
+body,button,input,textarea,select{font-family:var(--studio-text);font-weight:400;letter-spacing:-.012em}
+h1,h2,h3,.brand-logo,.welcome h1,.page-heading h1,.special-heading h1,.auth-intro h1,.auth-card h2{font-family:var(--studio-display);font-weight:400;letter-spacing:-.045em;line-height:1.08}
+h1,.welcome h1,.page-heading h1,.special-heading h1{font-size:clamp(2.2rem,4.8vw,4.5rem)}
+h2,.card h2,.home-quicklinks h2{font-size:clamp(1.45rem,2.4vw,2.2rem)}
+.eyebrow,.section-kicker{font-family:var(--studio-text);font-size:.67rem;font-weight:650;letter-spacing:.16em;text-transform:uppercase}
+.sidebar .nav-item,.mobile-tabbar button,.primary,.secondary{font-family:var(--studio-text);font-weight:550;letter-spacing:-.015em}
+.welcome{border-radius:4px;min-height:330px;background:#24132f;box-shadow:none;padding:48px clamp(24px,5vw,64px)}
+.welcome:after,.auth-intro:after{display:none}
+.welcome h1{font-size:clamp(2.5rem,5vw,5rem);max-width:65%}
+.welcome>p{line-height:1.65}
+.auth-intro{background:#24132f}
+.card,.home-tile,.stat-card,.glance-item{border-radius:8px;box-shadow:none}
+.home-tile .tile-icon,.topbar .avatar,.home-tile:nth-child(3n) .tile-icon{background:#eee1f6;color:#62358a;box-shadow:none;border:0;border-radius:6px}
+.primary{background:#653b8d;border-color:#653b8d;box-shadow:none;border-radius:6px}
+.primary:active{box-shadow:none}
+.studio-scene{position:absolute;right:0;top:0;width:47%;height:100%;pointer-events:none;perspective:700px;overflow:hidden}
+.studio-scene canvas{display:block;width:100%;height:100%}
+@media(max-width:760px){.welcome{min-height:250px;padding:24px 20px}.welcome h1{font-size:clamp(2rem,7vw,3rem);max-width:76%}.studio-scene{width:48%;opacity:.8}.welcome>p{max-width:70%}}
