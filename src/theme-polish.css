@@ -117,3 +117,10 @@ h1,h2,h3,.brand-logo,.welcome h1,.page-heading h1,.special-heading h1,.auth-intr
 .auth-intro .studio-scene{width:65%;height:55%;top:45%;opacity:.8}
 .primary{border-radius:3px;background:#633d86}
 @media(max-width:760px){.welcome{padding:22px 0;min-height:180px}.welcome h1{font-size:2rem;max-width:80%}.welcome .studio-scene{width:35%}.feature-grid>.card+ .card{border-left:0;border-top:1px solid var(--line);padding-left:0}.feature-grid>.card{padding:22px 0}}
+
+/* Keep mobile navigation above floating media controls and allow long menus to scroll. */
+.sidebar{overflow-y:auto;overscroll-behavior:contain}
+.avatar{border:0;cursor:pointer;flex-shrink:0}
+.offline-video-picker{display:block;font-weight:650;cursor:pointer}
+.offline-video-picker input[type=file]{display:block;position:static;opacity:1;min-height:52px;width:100%;cursor:pointer;pointer-events:auto}
+@media(max-width:900px){.sidebar.show{display:flex!important;position:fixed;inset:0 auto 0 0;height:100dvh;min-height:0;width:min(320px,88vw);z-index:110;transform:none!important;padding-bottom:calc(24px + env(safe-area-inset-bottom));overflow-y:auto}.sidebar.show nav{flex-shrink:0}.sidebar.show .nav-item{min-height:46px;flex-shrink:0}.backdrop{display:block;position:fixed;inset:0;z-index:109;background:#0007}.mobile-tabbar{z-index:60}.mobile-tabbar button{touch-action:manipulation}.topbar .mobile-only{display:grid}.offline-video-picker input{font-size:16px}}
