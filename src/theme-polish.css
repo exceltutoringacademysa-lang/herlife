@@ -154,3 +154,19 @@ h1,h2,h3,.brand-logo,.welcome h1,.page-heading h1,.special-heading h1,.auth-intr
 #root .cloud-video-cover,#root .cloud-player video{background:#43102e}
 #root .card,#root .stat-card,#root .home-tile{box-shadow:none}
 @media(max-width:760px){#root .welcome{padding:32px 24px;min-height:230px}#root .welcome h1{font-size:clamp(2rem,8vw,3rem)}}
+
+/* Full application canvas, not a standalone hero. Applies in both theme modes. */
+html body,html body #root,html body #root .app-shell{background-color:#ed008c!important;background-image:var(--her-stars)!important;background-repeat:repeat!important;background-size:82px 78px!important;background-attachment:fixed!important;min-height:100dvh}
+html body #root .app-shell{--canvas:transparent;--surface:#fff5fb;--ink:#32112a;--muted:#70435e;--line:#e8b6d3;--lavender:#ffe0f1;--purple:#a90060;--theme-accent:#b90069}
+html body #root :is(main,.main,.main-content,.content,.workspace,.page-content,.special-page,.private-memory-page,.cloud-video-library,.home-page,.dashboard,.auth-shell){background:transparent!important}
+html body #root :is(.welcome,.auth-intro,.faith-intro){background:transparent!important;box-shadow:none!important;border:0!important}
+html body #root .welcome{padding:32px 24px!important;min-height:230px!important}
+html body #root .welcome h1{font-weight:800!important;line-height:1.08!important}
+html body #root :is(.page-heading,.special-heading,.cloud-video-header,.home-quicklinks)>h1,html body #root :is(.page-heading,.special-heading,.cloud-video-header) :is(h1,h2,p,.eyebrow),html body #root .home-quicklinks>h2{color:white!important}
+html body #root :is(.card,.stat-card,.glance-item,.studio-layout,.home-tile,.cloud-upload,.modal,.daily-verse,.overview-card){background:#fff5fb!important;color:#32112a!important;border:1px solid #e8b6d3!important;box-shadow:none!important}
+html body #root :is(.card,.stat-card,.glance-item,.studio-layout,.home-tile,.cloud-upload,.modal,.daily-verse,.overview-card) :is(h1,h2,h3,p,.muted,.eyebrow,.section-kicker){color:inherit}
+html body #root .topbar,html body #root .mobile-tabbar{background:#b90069!important;color:white!important;border-color:#ffffff35!important}
+html body #root .topbar :is(button,.breadcrumb,.muted),html body #root .mobile-tabbar button{color:white!important}
+html body #root .mobile-tabbar button.selected{background:#48bfdc!important;color:#102e3a!important}
+html body #root .cloud-video-grid article{background:#fff5fb;color:#32112a;padding:12px;border:0;border-radius:4px}
+html body #root .cloud-video-library>p{color:white}
