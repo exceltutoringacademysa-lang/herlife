@@ -72,7 +72,8 @@ export default function App() {
   const [session, setSession] = useState<Session|null>(null);
   const [loading, setLoading] = useState(true);
   const [accessStatus, setAccessStatus] = useState<'checking'|'approved'|'error'>('checking');
-  const [section, setSection] = useState<Section>('home');
+  const [section, setSection] = useState<Section>(()=>{const saved=localStorage.getItem('herlife-last-section');return nav.some(n=>n.id===saved)?saved as Section:'home';});
+  useEffect(()=>{localStorage.setItem('herlife-last-section',section);},[section]);
   const [entries, setEntries] = useState<Entry[]>([]);
   const [habitCheckins, setHabitCheckins] = useState<HabitCheckin[]>([]);
   const [error, setError] = useState('');
