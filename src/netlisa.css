@@ -71,3 +71,17 @@ body:has(>.netlisa){overflow:hidden}
 .netlisa .netlisa-connection[data-online=false]{color:#ffcf80}
 @media(min-width:1400px){.netlisa .netlisa-rail{grid-auto-columns:calc((100% - 20px)/5)}}
 @media(max-width:600px){.netlisa .netlisa-nav{min-height:56px;gap:9px}.netlisa .netlisa-nav h1{width:96px;margin-right:0}.netlisa .netlisa-hero{margin-top:-56px;aspect-ratio:1.25;min-height:280px}.netlisa .netlisa-hero-copy{bottom:13%;max-width:90%}.netlisa .netlisa-rail{grid-auto-columns:calc((100% - 10px)/2.5)}.netlisa .netlisa-shelf{margin-bottom:18px}.netlisa .netlisa-hero-actions button{font-size:13px!important;padding:9px 15px!important}}
+
+.netlisa .netlisa-player{position:fixed;inset:0;z-index:10000;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.netlisa .netlisa-player-video{width:100%;height:100%;object-fit:contain;background:#000;border:0;border-radius:0}
+.netlisa .netlisa-player-top{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 24px 32px;background:linear-gradient(#000b,transparent);font-size:15px}
+.netlisa .netlisa-player-controls{position:absolute;z-index:2;bottom:0;left:0;right:0;padding:36px 24px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#000d)}
+.netlisa .netlisa-player-row{display:flex;align-items:center;gap:16px}
+.netlisa .netlisa-player button,.netlisa .netlisa-player select{background:transparent!important;border:0!important;color:white!important;box-shadow:none!important;padding:6px!important;min-width:24px;font-size:22px;line-height:1}
+.netlisa .netlisa-player select{font-size:14px;background:#222!important}
+.netlisa .netlisa-player-row button{position:relative}.netlisa-player-row button small{font-size:9px;position:absolute;bottom:4px;left:10px}
+.netlisa .netlisa-player-row input[type=range]{appearance:none;-webkit-appearance:none;flex:1;min-width:0;height:3px;border:0;padding:0;accent-color:#e50914}
+.netlisa .netlisa-player-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#e50914}
+.netlisa .netlisa-player-row input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#e50914}
+.netlisa .netlisa-player-row span{font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.netlisa .netlisa-player-row{gap:5px}.netlisa .netlisa-player-controls{padding-left:10px;padding-right:10px}.netlisa .netlisa-player-top{padding-left:12px}.netlisa .netlisa-player-row span{font-size:10px}}
