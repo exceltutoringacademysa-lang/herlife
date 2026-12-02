@@ -50,3 +50,5 @@ import './multimedia-notes.css';
 import './premium-life.css';
 
 import './music-cinema.css';
+// Final design layer, intentionally after feature styles.
+import './theme-polish.css';
