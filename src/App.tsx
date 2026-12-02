@@ -67,6 +67,8 @@ function readRef() { return dailyReadingReference(); }
 
 export default function App() {
   const music=useMusic();
+  const [offline,setOffline]=useState(!navigator.onLine);
+  useEffect(()=>{const change=()=>setOffline(!navigator.onLine);window.addEventListener('online',change);window.addEventListener('offline',change);return()=>{window.removeEventListener('online',change);window.removeEventListener('offline',change);};},[]);
   const [session, setSession] = useState<Session|null>(null);
   const [loading, setLoading] = useState(true);
   const [accessStatus, setAccessStatus] = useState<'checking'|'approved'|'error'>('checking');
@@ -110,7 +112,7 @@ export default function App() {
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, next) => {
       setSession(next);
       if (event === 'PASSWORD_RECOVERY') setRecoveringPassword(true);
-      if (event === 'SIGNED_OUT') {music.stop();setRecoveringPassword(false);setFilmDismissed(false);setFilmSeen(null);setFilmOpen(false);}
+      if (event === 'SIGNED_OUT') {localStorage.removeItem('herlife-offline-owner');music.stop();setRecoveringPassword(false);setFilmDismissed(false);setFilmSeen(null);setFilmOpen(false);}
     });
     return () => subscription.unsubscribe();
   }, []);
@@ -122,7 +124,7 @@ export default function App() {
       .then(async ({ data, error: accessError }) => {
         if (!alive) return;
         if (accessError) { setAccessStatus('error'); return; }
-        if (data) { setAccessStatus('approved'); return; }
+        if (data) { localStorage.setItem('herlife-offline-owner',session.user.id); setAccessStatus('approved'); return; }
         // HerLife is not a public app. Never show an approval queue to an
         // unlinked account; end its session without exposing private records.
         await supabase?.auth.signOut();
@@ -278,6 +280,7 @@ export default function App() {
     const checked = entry.kind === 'habit' ? habitDoneToday(entry.id) : entry.done;
     return <article className="entry" key={entry.id}><div className="entry-main">{checkable && <button className={'check '+(checked?'checked':'')} aria-label={checked?'Mark incomplete':'Mark complete'} onClick={()=>entry.kind === 'habit' ? toggleHabit(entry) : toggle(entry)}>{checked&&<Check size={15}/>}</button>}<div><strong className={checked?'strike':''}>{entry.title}</strong>{entry.content&&<p className="muted small preserve">{entry.content}</p>}{entry.due_date&&<span className="tiny muted">{entry.due_date}</span>}{entry.kind==='transaction'&&<div className={'amount '+(entry.value<0?'expense':'income')}>{money(entry.value)}</div>}</div></div>{entry.kind==='transaction'&&<button className="secondary" onClick={()=>{open('transaction');setEditingTransaction(entry.id);setTitle(entry.title);setContent(entry.content);setValue(String(Math.abs(entry.value)));setTransactionType(entry.value<0?'expense':'income');setTransactionCategory(entry.category||'Other');}}>Edit</button>}<button className="icon-btn" aria-label={'Delete '+entry.title} onClick={()=>remove(entry)}><Trash2 size={17}/></button></article>;
   })}</div> : <p className="empty">{empty}</p>;
+  if (offline && localStorage.getItem('herlife-offline-owner') && (!session || session.user.id===localStorage.getItem('herlife-offline-owner'))) return <main className="content"><div className="welcome"><StudioScene/><p className="eyebrow">OFFLINE MODE</p><h1>HerLife</h1><p>Your saved videos are available on this device. Reconnect for cloud features.</p></div><OfflineVideos userId={localStorage.getItem('herlife-offline-owner')!}/><button className="secondary" onClick={()=>{localStorage.removeItem('herlife-offline-owner');window.location.reload();}}>Lock offline access</button></main>;
   if (loading) return <div className="center-state">Opening {BRAND.appName}…</div>;
   if (!isConfigured) return <div className="center-state"><div className="setup-panel"><div className="brand-mark">H</div><h1>HerLife</h1><p>The private application is not yet connected to its database. Configure Supabase in <code>.env.local</code> and apply the SQL migration before signing in.</p><p className="muted small">{BRAND.developerCredit}</p></div></div>;
   if (recoveringPassword && session) return <main className="auth-page">
