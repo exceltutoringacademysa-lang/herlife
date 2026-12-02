@@ -49,3 +49,25 @@ body:has(>.netlisa){overflow:hidden}
 .netlisa .netlisa-hero{margin-bottom:0}
 @media(min-width:1001px){.netlisa .netlisa-rail{grid-auto-columns:calc((100% - 18px)/4)}}
 @media(max-width:600px){.netlisa .netlisa-hero{aspect-ratio:1.55}.netlisa .netlisa-rail{grid-auto-columns:calc((100% - 12px)/2.65)}.netlisa .netlisa-shelf{margin-bottom:12px}.netlisa .netlisa-hero-copy{bottom:12%}}
+
+/* Cinema layout: full bleed artwork, compact navigation and quiet footer. */
+.netlisa .netlisa-nav{min-height:64px;background:linear-gradient(#080808ed,#14141400)!important;gap:24px}
+.netlisa .netlisa-nav h1{width:clamp(100px,12vw,166px);flex:none;transform:none;margin-right:8px}
+.netlisa-nav h1 svg{display:block;width:100%;height:auto;overflow:visible}
+.netlisa .netlisa-nav a,.netlisa .netlisa-nav button{font-weight:500}
+.netlisa .netlisa-hero{aspect-ratio:2.05;min-height:320px;margin-top:-64px;max-height:78dvh}
+.netlisa .netlisa-hero:after{background:linear-gradient(0deg,#141414 0%,transparent 38%),linear-gradient(90deg,#000b 0%,transparent 75%),linear-gradient(180deg,#0008,transparent 22%)}
+.netlisa .netlisa-hero-copy{bottom:18%;max-width:65%}
+.netlisa .netlisa-original{font-size:12px!important;letter-spacing:.12em;color:#eee!important}
+.netlisa-original b{color:#e50914;font-size:26px;font-weight:900;vertical-align:middle}
+.netlisa .netlisa-hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+.netlisa .netlisa-hero-actions button+button{background:#6d6d6eb3!important;color:white!important}
+.netlisa .netlisa-toolbar{margin-top:0}
+.netlisa .netlisa-shelf{margin-bottom:28px}
+.netlisa .netlisa-rail{gap:5px;grid-auto-columns:calc((100% - 15px)/4)}
+.netlisa .netlisa-rail article{border-radius:3px!important}
+.netlisa .netlisa-footer{display:flex;flex-wrap:wrap;gap:20px;border-top:1px solid #303030;padding:24px 0 10px;color:#888;font-size:12px}
+.netlisa-footer a{color:#aaa;text-decoration:none}.netlisa-footer small{flex-basis:100%}
+.netlisa .netlisa-connection[data-online=false]{color:#ffcf80}
+@media(min-width:1400px){.netlisa .netlisa-rail{grid-auto-columns:calc((100% - 20px)/5)}}
+@media(max-width:600px){.netlisa .netlisa-nav{min-height:56px;gap:9px}.netlisa .netlisa-nav h1{width:96px;margin-right:0}.netlisa .netlisa-hero{margin-top:-56px;aspect-ratio:1.25;min-height:280px}.netlisa .netlisa-hero-copy{bottom:13%;max-width:90%}.netlisa .netlisa-rail{grid-auto-columns:calc((100% - 10px)/2.5)}.netlisa .netlisa-shelf{margin-bottom:18px}.netlisa .netlisa-hero-actions button{font-size:13px!important;padding:9px 15px!important}}
