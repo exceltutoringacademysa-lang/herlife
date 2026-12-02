@@ -1,31 +1,27 @@
-// HerLife offline shell: only cache static application assets, never API responses,
-// journal entries, credentials, Supabase Auth responses or user-specific data.
-const CACHE_NAME = 'herlife-static-v1';
-self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', event => {
-  event.waitUntil((async () => {
-    const keys = await caches.keys();
-    await Promise.all(keys.filter(key => key.startsWith('herlife-static-') && key !== CACHE_NAME).map(key => caches.delete(key)));
-    await self.clients.claim();
-  })());
-});
-self.addEventListener('fetch', event => {
-  const request = event.request;
-  const url = new URL(request.url);
-  if (request.method !== 'GET' || url.origin !== self.location.origin) return;
-  // Navigation requires live authentication and database connectivity.
-  // Avoid serving an out-of-date authenticated shell offline.
-  if (request.mode === 'navigate') return;
-  const base = new URL(self.registration.scope).pathname;
-  if (!url.pathname.startsWith(base)) return;
-  const relative = url.pathname.slice(base.length);
-  if (!relative.startsWith('assets/') && !['icon.svg', 'icon-maskable.svg', 'favicon.svg', 'manifest.webmanifest'].includes(relative)) return;
-  event.respondWith((async () => {
-    const cache = await caches.open(CACHE_NAME);
-    const cached = await cache.match(request);
-    if (cached) return cached;
-    const response = await fetch(request);
-    if (response.ok && response.type === 'basic') await cache.put(request, response.clone());
-    return response;
-  })());
+// Cache public application shell only; never cache private API responses.
+const CACHE_NAME='herlife-static-v2';
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+ const cache=await caches.open(CACHE_NAME);
+ const root=new URL('./',self.registration.scope);
+ const response=await fetch(root,{cache:'reload'});
+ if(!response.ok)throw Error('Shell unavailable');
+ const html=await response.clone().text();
+ await cache.put(root,response);
+ const assets=[...html.matchAll(/(?:src|href)=["']([^"']+)["']/g)].map(m=>new URL(m[1],root)).filter(u=>u.origin===root.origin&&u.pathname.includes('/assets/'));
+ await cache.addAll([...new Set(assets.map(u=>u.href))]);
+ await self.skipWaiting();
+})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+ await Promise.all((await caches.keys()).filter(k=>k.startsWith('herlife-static-')&&k!==CACHE_NAME).map(k=>caches.delete(k)));
+ await self.clients.claim();
+})()));
+self.addEventListener('fetch',event=>{
+ const req=event.request,url=new URL(req.url),root=new URL('./',self.registration.scope);
+ if(req.method!=='GET'||url.origin!==root.origin||!url.pathname.startsWith(root.pathname))return;
+ if(req.mode==='navigate'){
+ event.respondWith((async()=>{try{return await fetch(req);}catch{return (await caches.open(CACHE_NAME)).match(root).then(r=>r||Response.error());}})());return;
+ }
+ const relative=url.pathname.slice(root.pathname.length);
+ if(!relative.startsWith('assets/')&&!['icon.svg','icon-maskable.svg','favicon.svg','manifest.webmanifest'].includes(relative))return;
+ event.respondWith((async()=>{const cache=await caches.open(CACHE_NAME);const hit=await cache.match(req);if(hit)return hit;const res=await fetch(req);if(res.ok&&res.type==='basic')await cache.put(req,res.clone());return res;})());
 });
