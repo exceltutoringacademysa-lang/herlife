@@ -22,17 +22,17 @@ export function PrivateMemoryGallery({session}:{session:Session}){
   setItems(signed.filter((f):f is Media=>f!==null));
  },[session.user.id]);
  useEffect(()=>{void load();},[load]);
- async function upload(files:FileList|null){
+ async function upload(files:File[]){
   if(!files?.length||!supabase)return;
   setBusy(true);setNotice('');
   let completed=0;let failed:string[]=[];
   for(const file of Array.from(files)){
-   if(!/^(image\/(jpeg|png|webp|heic|heif)|video\/(mp4|quicktime|webm))$/.test(file.type)){failed.push(file.name+' (unsupported format)');continue;}
+   if(!/^(image\/(jpeg|png|webp|heic|heif|gif|avif)|video\/(mp4|quicktime|webm))$/.test(file.type)&&! /\.(jpe?g|png|webp|heic|heif|gif|avif|mp4|mov|webm)$/i.test(file.name)){failed.push(file.name+' (unsupported format)');continue;}
    if(file.size>45*1024*1024){failed.push(file.name+' (over 45 MB)');continue;}
    const ext=file.name.split('.').pop()?.toLowerCase()||'bin';
    const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_').slice(-95);
    const path=session.user.id+'/'+crypto.randomUUID()+'-'+safeName.replace(/\.+$/,'')+(safeName.includes('.')?'':'.'+ext);
-   const {error}=await supabase.storage.from(bucket).upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
+   const {error}=await supabase.storage.from(bucket).upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type||undefined});
    if(error)failed.push(file.name+' ('+error.message+')');else completed++;
   }
   setBusy(false);setNotice(completed+' uploaded'+(failed.length?'. Not uploaded: '+failed.join('; '):'.'));
@@ -44,7 +44,7 @@ export function PrivateMemoryGallery({session}:{session:Session}){
   if(error)setNotice(error.message);else{setOpen(null);await load();}
  }
  return <section className="private-memory-page"><header className="special-heading"><Film/><div><p className="eyebrow">YOUR PERSONAL ALBUM</p><h1>My photos & videos</h1><p>Upload her own memories and revisit them in a private gallery.</p></div></header>
- <div className="private-memory-tools"><label className="primary memory-upload"><ImagePlus size={17}/>{busy?'Uploading…':'Add photos or videos'}<input type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,video/mp4,video/quicktime,video/webm" multiple disabled={busy} onChange={e=>{void upload(e.target.files);e.target.value='';}}/></label><button className="secondary" onClick={()=>void load()}><RefreshCw size={16}/> Refresh</button></div>
+ <div className="private-memory-tools"><label className="primary memory-upload"><ImagePlus size={17}/>{busy?'Uploading…':'Add photos or videos'}<input type="file" accept="image/*,video/*" multiple disabled={busy} onChange={e=>{const files=Array.from(e.currentTarget.files||[]);e.currentTarget.value='';void upload(files);}}/></label><label className="secondary memory-upload">Browse device files<input type="file" multiple disabled={busy} onChange={e=>{const files=Array.from(e.currentTarget.files||[]);e.currentTarget.value="";void upload(files);}}/></label><button className="secondary" onClick={()=>void load()}><RefreshCw size={16}/> Refresh</button></div>
  <p className="tiny muted"><LockKeyhole size={14}/> Private account storage: signed links expire after one hour. Up to 45 MB per file; larger videos should be compressed before upload. New uploads are shown in this gallery, not automatically inserted into the original welcome film.</p>
  {notice&&<p role="status" className="special-message">{notice}</p>}
  {!items.length?<div className="memory-empty">No private uploads yet. Add a favourite photograph or video to begin.</div>:<div className="private-memory-grid">{items.map(item=><button onClick={()=>setOpen(item)} key={item.path} aria-label={'Open '+item.name}>{item.video?<video src={item.url} muted playsInline preload="metadata"/>:<img src={item.url} alt={item.name} loading="lazy"/>}{item.video&&<span className="memory-video-mark">VIDEO</span>}</button>)}</div>}
