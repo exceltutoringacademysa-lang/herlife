@@ -27,7 +27,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
 // Installation support only. Account data and remote API traffic are never cached.
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {
+    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {
       // The app remains usable online if the browser disallows service workers.
     });
   });
