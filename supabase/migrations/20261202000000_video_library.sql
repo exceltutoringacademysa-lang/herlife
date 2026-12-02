@@ -1,0 +1,11 @@
+begin;
+insert into storage.buckets(id,name,public) values ('herlife-videos','herlife-videos',false) on conflict(id) do nothing;
+create table if not exists public.video_library(id uuid primary key,owner uuid not null references auth.users(id),path text unique not null,name text not null,shared boolean not null default false,size bigint not null check(size>=0),created_at timestamptz not null default now());
+alter table public.video_library enable row level security;
+grant select,insert on public.video_library to authenticated;
+create policy "video members read" on public.video_library for select to authenticated using (exists(select 1 from public.app_members where user_id=auth.uid()) and (owner=auth.uid() or shared));
+create policy "video owner insert" on public.video_library for insert to authenticated with check(owner=auth.uid() and split_part(path,'/',1)=auth.uid()::text and exists(select 1 from public.app_members where user_id=auth.uid()));
+create policy "video objects upload" on storage.objects for insert to authenticated with check(bucket_id='herlife-videos' and (storage.foldername(name))[1]=auth.uid()::text and exists(select 1 from public.app_members where user_id=auth.uid()));
+create policy "video objects read" on storage.objects for select to authenticated using(bucket_id='herlife-videos' and exists(select 1 from public.app_members where user_id=auth.uid()) and ((storage.foldername(name))[1]=auth.uid()::text or exists(select 1 from public.video_library v where v.path=name and v.shared)));
+create policy "video orphan cleanup" on storage.objects for delete to authenticated using(bucket_id='herlife-videos' and (storage.foldername(name))[1]=auth.uid()::text and not exists(select 1 from public.video_library v where v.path=name));
+commit;
