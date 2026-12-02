@@ -1,0 +1,50 @@
+/* HerLife 2026: unified editorial polish; all accents follow the selected palette. */
+:root{color-scheme:light;--theme-accent:#69446f;--theme-deep:#402747;--theme-soft:#f1e8f2;--theme-canvas:#f9f6f9}
+:root[data-theme=dark]{color-scheme:dark}
+html{scroll-behavior:smooth}
+body,.app-shell{background:var(--canvas);color:var(--ink)}
+.app-shell{background:var(--canvas)}
+.sidebar{background:var(--surface);border-right:1px solid var(--line)}
+.sidebar .nav-item{color:var(--muted)}
+.sidebar .nav-item:hover{background:var(--lavender);color:var(--purple)}
+.sidebar .nav-item.active{background:var(--lavender);color:var(--purple);box-shadow:inset 3px 0 0 var(--theme-accent)}
+.topbar{background:var(--surface);border-bottom:1px solid var(--line)}
+.topbar .avatar,.tile-icon,.install-icon{background:var(--lavender);color:var(--purple)}
+.brand-mark,.primary{background:var(--theme-accent);border-color:var(--theme-accent);color:#fff}
+.primary:hover{background:var(--theme-deep);border-color:var(--theme-deep)}
+.primary:focus-visible,.secondary:focus-visible,.nav-item:focus-visible,.home-tile:focus-visible,.mobile-tabbar button:focus-visible{outline:3px solid var(--theme-accent);outline-offset:3px}
+.period,.scripture-ref,.section-kicker,.eyebrow,.subtle-link,.text-button{color:var(--purple)}
+.welcome h1,.page-heading h1,.card h2,.home-quicklinks h2,.glance-item strong{color:var(--ink)}
+.card,.stat-card,.home-tile,.glance-item,.studio-layout,.boutique-empty,.calculator-wrap{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:none;-webkit-backdrop-filter:none}
+.home-tile:hover,.glance-item:hover,.stat-card:hover{background:var(--lavender);border-color:var(--theme-accent)}
+.daily-verse{background:var(--surface)}
+.daily-verse::before{background:var(--theme-accent)}
+.progress-track{background:var(--lavender)}
+.progress-track>div{background:var(--theme-accent)}
+.faith-intro{background:var(--theme-deep)}
+.faith-intro h2,.faith-intro p{color:#fff}
+.modal{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.secondary{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.secondary:hover{background:var(--lavender)}
+button,input,textarea,select{accent-color:var(--theme-accent)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--theme-accent);outline-offset:3px}
+.theme-gallery>button{min-width:0;border-color:var(--line);box-shadow:0 4px 16px rgba(40,25,45,.04)}
+.theme-gallery>button[aria-pressed=true]{outline:2px solid var(--theme-accent);outline-offset:2px}
+.theme-gallery>button:focus-visible{outline:3px solid var(--theme-accent);outline-offset:3px}
+.theme-preview{min-height:75px}
+:root[data-theme=dark] .topbar,:root[data-theme=dark] .sidebar,:root[data-theme=dark] .card,:root[data-theme=dark] .home-tile,:root[data-theme=dark] .glance-item,:root[data-theme=dark] .stat-card,:root[data-theme=dark] .studio-layout{background:var(--surface);border-color:var(--line);color:var(--ink)}
+:root[data-theme=dark] .mobile-tabbar{background:var(--surface);border-color:var(--line)}
+:root[data-theme=dark] .mobile-tabbar button.selected{background:var(--lavender);color:var(--purple)}
+:root[data-theme=dark] .sidebar .nav-item.active{background:var(--lavender);color:var(--purple)}
+:root[data-theme=dark] .primary{color:#fff;background:var(--theme-accent)}
+:root[data-theme=dark] .daily-verse,:root[data-theme=dark] .overview-card{background:var(--surface)}
+@media(max-width:760px){
+ .content{padding-left:clamp(16px,4vw,22px);padding-right:clamp(16px,4vw,22px)}
+ .topbar{background:var(--surface)}
+ .mobile-tabbar{background:var(--surface);border:1px solid var(--line)}
+ .mobile-tabbar button.selected{background:var(--lavender);color:var(--purple)}
+ .home-tiles{gap:11px}
+ .home-tile{min-width:0}
+ .theme-gallery{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}

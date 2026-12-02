@@ -16,7 +16,10 @@ self.addEventListener('fetch', event => {
   // Navigation requires live authentication and database connectivity.
   // Avoid serving an out-of-date authenticated shell offline.
   if (request.mode === 'navigate') return;
-  if (!url.pathname.startsWith('/assets/') && !['/icon.svg', '/icon-maskable.svg', '/favicon.svg', '/manifest.webmanifest'].includes(url.pathname)) return;
+  const base = new URL(self.registration.scope).pathname;
+  if (!url.pathname.startsWith(base)) return;
+  const relative = url.pathname.slice(base.length);
+  if (!relative.startsWith('assets/') && !['icon.svg', 'icon-maskable.svg', 'favicon.svg', 'manifest.webmanifest'].includes(relative)) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     const cached = await cache.match(request);
