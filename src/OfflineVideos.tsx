@@ -32,7 +32,7 @@ function LinkedVideos({userId,clips,onSave,onPlay}:{userId:string;clips:Clip[];o
  const [links,setLinks]=useState<LinkedVideo[]>(()=>{try{return JSON.parse(localStorage.getItem(key)||'[]');}catch{return [];}});
  const [link,setLink]=useState(''),[title,setTitle]=useState(''),[error,setError]=useState(''),[active,setActive]=useState<LinkedVideo|null>(null);
  const [syncStatus,setSyncStatus]=useState('');
- async function refreshCloud(){if(!supabase||!navigator.onLine)return;const {data,error}=await supabase.from('shared_video_links').select('*');if(error){setSyncStatus('Cloud sync unavailable: '+error.message);return;}setLinks(old=>{const next=Array.from(new Map([...old.filter(x=>!x.owner),...((data||[]) as LinkedVideo[])].map(x=>[x.embed,x])).values());try{localStorage.setItem(key,JSON.stringify(next));}catch{}return next;});setSyncStatus((data||[]).length+' shared cloud videos');}
+ async function refreshCloud(){if(!supabase||!navigator.onLine)return;const {data,error}=await supabase.from('shared_video_links').select('*').order('created_at',{ascending:false});if(error){setSyncStatus('Cloud sync unavailable: '+error.message);return;}setLinks(old=>{const next=Array.from(new Map([...old.filter(x=>!x.owner),...((data||[]) as LinkedVideo[])].map(x=>[x.embed,x])).values());try{localStorage.setItem(key,JSON.stringify(next));}catch{}return next;});setSyncStatus((data||[]).length+' shared cloud videos');}
  useEffect(()=>{void refreshCloud();const timer=setInterval(()=>void refreshCloud(),30000);const refresh=()=>void refreshCloud();window.addEventListener('focus',refresh);window.addEventListener('online',refresh);return()=>{clearInterval(timer);window.removeEventListener('focus',refresh);window.removeEventListener('online',refresh);};},[userId]);
  async function publish(items:LinkedVideo[]){if(!supabase||!navigator.onLine){setSyncStatus('Connect to internet to share links.');return;}const own=items.filter(x=>!x.owner||x.owner===userId);if(!own.length)return;const rows=Array.from(new Map(own.map(x=>[x.embed,{...x,owner:userId}])).values());const {error}=await supabase.from('shared_video_links').upsert(rows,{onConflict:'owner,embed'});if(error){setSyncStatus('Sharing failed: '+error.message);return;}await refreshCloud();}
  function save(next:LinkedVideo[]){localStorage.setItem(key,JSON.stringify(next));setLinks(next);}
@@ -41,9 +41,9 @@ function LinkedVideos({userId,clips,onSave,onPlay}:{userId:string;clips:Clip[];o
  const [manage,setManage]=useState(false);
  const featured=visibleHero();
  const newestUpload=clips.filter(c=>c.addedAt).sort((a,b)=>(b.addedAt||0)-(a.addedAt||0))[0];
- const featuredUpload=newestUpload&&(!featured||(newestUpload.addedAt||0)>linkTime(featured))?newestUpload:undefined;
- function linkTime(x:LinkedVideo){return Number(localStorage.getItem(key+'-added-'+x.embed))||Date.parse(x.created_at||'')||0;}
- function visibleHero(){return [...links].sort((a,b)=>linkTime(b)-linkTime(a)).find(x=>!offlineOnly||clips.some(c=>c.id===userId+'-link-'+x.id));}
+ const featuredUpload=!featured?newestUpload:undefined;
+ function linkTime(x:LinkedVideo){return Date.parse(x.created_at||'')||Number(localStorage.getItem(key+'-added-'+x.embed))||0;}
+ function visibleHero(){const shared=links.filter(x=>x.owner);return [...(shared.length?shared:links)].sort((a,b)=>linkTime(b)-linkTime(a)||b.id.localeCompare(a.id)).find(x=>(navigator.onLine&&!offlineOnly)||clips.some(c=>c.id===userId+'-link-'+x.id));}
  const visible=links.filter(x=>x.title.toLowerCase().includes(search.toLowerCase())&&(!offlineOnly||clips.some(c=>c.id===userId+'-link-'+x.id))).sort((a,b)=>a.title.localeCompare(b.title,undefined,{numeric:true}));
  const [downloads,setDownloads]=useState<Record<string,string>>({});
  function local(item:LinkedVideo){return clips.find(c=>c.id===userId+'-link-'+item.id);}
